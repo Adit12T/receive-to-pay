@@ -1,0 +1,103 @@
+{
+  "run_at": "2026-12-16T22:49:34+00:00",
+  "extractor": "template",
+  "python": "3.13.18",
+  "documents": 306,
+  "invoices": 209,
+  "field_accuracy": {
+    "coc": 1.0,
+    "invoice": 1.0
+  },
+  "decision_accuracy": 1.0,
+  "false_auto_approve_rate": 0.0,
+  "false_hold_rate": 0.0,
+  "straight_through_rate": 0.5359,
+  "latency_ms_p50": 1.7,
+  "latency_ms_p95": 1.9,
+  "per_reason": {
+    "COC_MISSING": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 11
+    },
+    "COC_REV_MISMATCH": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
+    },
+    "DUPLICATE_INVOICE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 9
+    },
+    "LINE_NOT_ON_PO": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 4
+    },
+    "NO_RECEIPT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 7
+    },
+    "PO_NOT_FOUND": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
+    },
+    "PRICE_VARIANCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 14
+    },
+    "QTY_EXCEEDS_ACCEPTED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 8
+    },
+    "QTY_EXCEEDS_PO": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
+    },
+    "QTY_EXCEEDS_RECEIPT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 15
+    },
+    "SUPPLIER_MISMATCH": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
+    },
+    "TOTAL_MISMATCH": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 9
+    }
+  },
+  "per_scenario_exact": {
+    "billed_more_than_received": "15/15",
+    "clean": "70/70",
+    "clean_partial_billing": "9/9",
+    "clean_partial_receipt": "22/22",
+    "coc_missing": "11/11",
+    "coc_rev_mismatch": "5/5",
+    "duplicate_invoice": "9/9",
+    "failed_inspection": "8/8",
+    "line_not_on_po": "4/4",
+    "no_receipt": "7/7",
+    "price_over_tolerance": "14/14",
+    "price_within_tolerance": "11/11",
+    "service_billed_over_po": "5/5",
+    "supplier_mismatch": "5/5",
+    "total_mismatch": "9/9",
+    "unknown_po": "5/5"
+  },
+  "confusion": {
+    "PASS->PASS": 112,
+    "HOLD->HOLD": 78,
+    "BLOCK->BLOCK": 19
+  },
+  "failures": []
+}

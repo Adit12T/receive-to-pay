@@ -1,0 +1,5 @@
+[server]
+maxUploadSize = 5          # MB - supplier PDFs only
+enableXsrfProtection = true
+[browser]
+gatherUsageStats = false

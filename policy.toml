@@ -1,0 +1,26 @@
+# Match policy. Tolerances are a finance/procurement POLICY decision, not a technical default.
+# Change these values with your controller. The defaults below are illustrative only.
+
+[modes]
+# Which match to run per part category.
+# 2-way = PO vs invoice; 3-way = + goods receipt; 4-way = + accepted qty from incoming inspection
+critical = "4-way"
+standard = "3-way"
+service  = "2-way"
+
+[price_tolerance]
+# A unit-price variance passes only when BOTH limits hold ("lesser of" rule).
+pct = 0.02          # 2 % of PO unit price
+line_abs_cap = 200  # and at most $200 of total variance on the line
+
+[quantity_tolerance]
+# Units the supplier may bill above the received (or accepted) quantity. 0 = strict.
+over_units = 0
+
+[totals]
+# Allowed rounding difference between sum(lines) and invoice subtotal.
+rounding = 0.05
+
+[coc]
+# CoC = Certificate of Conformance. Required before paying for these categories.
+required_for = ["critical"]
