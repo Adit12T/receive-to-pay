@@ -1,6 +1,6 @@
 # Pinned, well-maintained, permissively licensed libraries only. (rev 2026-12-17)
 streamlit==1.68.0
-pydantic==2.13.5
+pydantic==2.14.4
 pypdf==6.21.4
 reportlab==5.0.1
 pandas==3.0.5
