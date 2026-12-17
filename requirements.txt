@@ -1,4 +1,4 @@
-# Pinned, well-maintained, permissively licensed libraries only.
+# Pinned, well-maintained, permissively licensed libraries only. (rev 2026-12-17)
 streamlit==1.68.0
 pydantic==2.13.5
 pypdf==6.21.4
