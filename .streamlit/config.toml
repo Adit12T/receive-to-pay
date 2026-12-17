@@ -1,5 +1,13 @@
+[theme]
+base = "dark"
+primaryColor = "#34D399"
+backgroundColor = "#0A0E16"
+secondaryBackgroundColor = "#111723"
+textColor = "#E6EAF2"
+
 [server]
 maxUploadSize = 5          # MB - supplier PDFs only
 enableXsrfProtection = true
+
 [browser]
 gatherUsageStats = false

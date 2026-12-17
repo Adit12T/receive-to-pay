@@ -6,13 +6,13 @@
 
 **▶ Live demo:** [receive-to-pay-pst9srjdf4rlhmxdtx6ewp.streamlit.app](https://receive-to-pay-pst9srjdf4rlhmxdtx6ewp.streamlit.app/) (free Streamlit Community Cloud; the first visit may take a few seconds to wake the app)
 
-![tests](https://img.shields.io/badge/tests-22%20passing-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.12%2B-blue)
+![tests](https://img.shields.io/badge/tests-36%20passing-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.12%2B-blue)
 
-![AP control tower](docs/screenshots/ap-control-tower.png)
+![Control tower](docs/screenshots/control-tower.png)
 
-| Exception queue + dispute draft | Eval results |
+| Policy what-if simulator | Exception queue |
 |---|---|
-| ![Dispute draft](docs/screenshots/dispute-draft.png) | ![Eval](docs/screenshots/eval-results.png) |
+| ![Policy simulator](docs/screenshots/policy-simulator.png) | ![Exception queue](docs/screenshots/exception-queue.png) |
 
 ## Why this matters in a hardware ramp
 
@@ -28,11 +28,14 @@
 | 2-, 3- and 4-way match | **2-way:** PO vs invoice (services). **3-way:** + goods receipt (stock parts). **4-way:** + accepted quantity from incoming inspection (critical parts). The mode is set per part category in `policy.toml`. |
 | Tolerance policy | Price passes only when it is within **both** 2 % **and** $200 per line ("lesser of" rule). Quantity tolerance is 0 by default. All values are editable policy, not hard-coded. |
 | Cumulative quantity | Quantity already billed on earlier invoices counts. Partial deliveries and partial billing work. |
-| Decision + reason codes | `PASS` (auto-clear), `HOLD` (fixable variance), `BLOCK` (duplicate, unknown PO, wrong supplier). 13 reason codes, each with a plain-English explanation and a suggested payable quantity. |
+| Decision + reason codes | `PASS` (auto-clear), `HOLD` (fixable variance), `BLOCK` (duplicate, unknown PO, wrong supplier). 14 reason codes, each with a plain-English explanation and a suggested payable quantity. |
 | CoC gate | `COC_MISSING` and `COC_REV_MISMATCH` stop payment for critical parts. |
 | Dock check | A packing slip is compared with the PO at receiving: short ship, over ship, wrong revision, part not on PO. |
 | Exception queue | A person approves, rejects or disputes. A note is required. The audit log records who, what, when and why. |
 | Supplier dispute draft | Built from the match facts. An optional local LLM only rewrites the tone; a fact guard rejects the rewrite if any PO, invoice, lot, part number or dollar amount changes. **Nothing is ever sent automatically.** |
+| Control tower | No-touch rate, dollars auto-cleared, **overbilling held** (dollars billed beyond what PO, receipt, inspection and CoC prove), a flow chart of where invoice dollars go, and a **supplier scorecard** (CSV export). |
+| Policy what-if simulator | Move the price and quantity tolerances and re-run the same matcher over the labelled inbox. See no-touch rate, false auto-approves, dollars that should have stopped, and false holds, plus a full tolerance sweep. Shows the cost of each policy choice before anyone changes it. |
+| Inspection pending | Parts received but not yet inspected get `INSPECTION_PENDING`, not a rejection. Payment waits for the inspection result. |
 | Evaluation harness | Runs the real pipeline over a labelled synthetic inbox and reports field accuracy, decision accuracy, per-reason precision/recall, **false auto-approve rate**, false hold rate and latency. |
 
 ## Architecture
@@ -59,11 +62,11 @@ Full table: [`eval/results_template.md`](eval/results_template.md).
 
 | Metric | Template extractor |
 |---|---|
-| Documents / invoices | 306 / 209 |
+| Documents / invoices | 301 / 207 |
 | Field extraction accuracy | 100 % (invoices and CoCs) |
 | Decision accuracy (PASS/HOLD/BLOCK) | 100 % |
 | **False auto-approve rate** | **0.0 %** |
-| Straight-through rate | 53.6 % (by design: about 45 % of the inbox has an injected problem) |
+| Straight-through rate | 56.0 % (by design: about 45 % of the inbox has an injected problem) |
 | Latency per document (p50) | about 2 ms |
 
 **Read these numbers honestly.** The template extractor was written for the generator's two invoice layouts, so 100 % extraction is an upper bound. It shows that the matching logic and labels agree end to end. The real test of extraction is the LLM path on layouts it has not seen:
@@ -84,7 +87,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m r2p.generate          # 200 PO sets -> ~300 PDFs in data/generated/
 python -m r2p.evaluate          # runs the inbox, writes eval/results_template.md
-python -m pytest -q             # 22 tests
+python -m pytest -q             # 36 tests, 94 % coverage
 streamlit run app.py            # UI on http://localhost:8501
 ```
 
@@ -94,11 +97,12 @@ Optional local LLM: install [Ollama](https://ollama.com), copy `.env.example` to
 
 ### Things to try in the UI
 
-1. **AP control tower:** straight-through rate, dollars held, exception mix, dollars held by supplier.
-2. **Process a document:** pick a packing slip to see the dock check. Pick an invoice that was already processed to see duplicate detection (`BLOCK`).
-3. **Exception queue:** approve or dispute with a note, then draft the supplier email.
-4. **Audit log:** see every action with actor and time.
-5. **Policy:** change a tolerance in `policy.toml`, re-run the inbox, and compare results.
+1. **Control tower:** no-touch rate, overbilling held, the dollar flow chart and the supplier scorecard.
+2. **Policy simulator:** move the price tolerance to 10 % and watch false auto-approves appear.
+3. **Process a document:** pick a packing slip to see the dock check. Pick an invoice that was already processed to see duplicate detection (`BLOCK`).
+4. **Exception queue:** filter by status and supplier (largest dollars first), approve or dispute with a note, then draft the supplier email.
+5. **Audit log:** every action with actor and time; export as CSV.
+6. **Policy:** the tolerances in `policy.toml` and what each reason code means.
 
 ## Synthetic data design
 
@@ -119,8 +123,22 @@ r2p/store.py      SQLite system of record, exception queue, audit log
 r2p/dispute.py    dispute drafts + LLM fact guard
 r2p/generate.py   synthetic data + PDFs + labels
 r2p/evaluate.py   end-to-end eval
+r2p/analytics.py  money views, supplier scorecard, policy what-if simulator
+r2p/ui.py         visual system (shared with Ramp Control Tower)
 policy.toml       match modes and tolerances
 ```
+
+## How it is tested
+
+| Kind | What it proves |
+|---|---|
+| Unit tests | Every tolerance rule, each match mode, cumulative quantity, duplicates, CoC gate, inspection pending. |
+| **Property-based tests** (Hypothesis, 800+ random invoices per run) | For ANY invoice: never pay more than billed; anything not PASS pays nothing until a person decides; suggested pay never exceeds proven quantity; a PASSed critical line always has the right CoC; the matcher is deterministic; a wrong supplier always blocks. |
+| LLM paths with a fake model | Valid output is used; invalid output is retried once, then the document goes to a person; the dispute fact guard rejects a rewrite that changes an ID or amount. |
+| End-to-end eval | The full pipeline on the labelled inbox (see Results). |
+| App smoke test | The Streamlit app renders and the simulator runs with no errors. |
+
+CI fails if coverage drops below 85 %.
 
 ## Design decisions
 

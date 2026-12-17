@@ -147,10 +147,15 @@ def match_invoice(inv: Invoice, ctx: MatchContext, policy: Policy) -> MatchResul
                     reasons.append(Reason.QTY_EXCEEDS_RECEIPT)
                     lnotes.append(f"Billed {cum} cumulative vs {received} received.")
                 if mode == "4-way":
-                    accepted = sum(ctx.inspections[r.receipt_id].qty_accepted
-                                   for r in recs if r.receipt_id in ctx.inspections)
+                    inspected = [r for r in recs if r.receipt_id in ctx.inspections]
+                    accepted = sum(ctx.inspections[r.receipt_id].qty_accepted for r in inspected)
+                    pending = sum(r.qty_received for r in recs if r.receipt_id not in ctx.inspections)
                     limit = accepted
-                    if cum > accepted + policy.qty_over_units and Reason.QTY_EXCEEDS_RECEIPT not in reasons:
+                    if pending and cum > accepted + policy.qty_over_units:
+                        # received but not inspected yet: that is NOT a rejection
+                        reasons.append(Reason.INSPECTION_PENDING)
+                        lnotes.append(f"{pending} received unit(s) are waiting for incoming inspection.")
+                    elif cum > accepted + policy.qty_over_units and Reason.QTY_EXCEEDS_RECEIPT not in reasons:
                         reasons.append(Reason.QTY_EXCEEDS_ACCEPTED)
                         lnotes.append(f"Billed {cum} cumulative vs {accepted} accepted at incoming inspection "
                                       f"({received - accepted} rejected).")

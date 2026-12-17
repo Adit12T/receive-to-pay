@@ -59,3 +59,17 @@ def test_dispute_fact_guard_catches_changed_numbers(tmp_path: Path):
     assert facts_missing(draft, draft) == []
     assert res.invoice_number in facts_missing(draft, draft.replace(res.invoice_number, "INV-0"))
     assert ctx.pos  # context loads
+
+
+def test_dispute_subject_matches_status(tmp_path: Path):
+    from r2p.models import Status
+    build(n_sets=40, seed=9, out=tmp_path)
+    run("template", data_dir=tmp_path, write=False)
+    store = Store(tmp_path / "r2p.db")
+    import json
+    from r2p.models import MatchResult
+    _, rows = store.query("SELECT result FROM invoices WHERE status != 'PASS'")
+    for (raw,) in rows:
+        res = MatchResult.model_validate(json.loads(raw))
+        subject = template_draft(res).splitlines()[0]
+        assert subject.endswith("blocked" if res.status is Status.BLOCK else "on hold")

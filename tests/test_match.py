@@ -116,3 +116,9 @@ def test_unknown_po_and_wrong_supplier_block():
 def test_subtotal_mismatch_holds():
     r = match_invoice(inv(subtotal=1100.0), ctx(po(), received=10), POLICY)
     assert r.reasons == [Reason.TOTAL_MISMATCH] and r.payable_total == 0
+
+
+def test_inspection_pending_is_not_a_rejection():
+    r = match_invoice(inv(qty=10), ctx(po(Category.CRITICAL), received=10, coc_rev="A"), POLICY)
+    assert r.reasons == [Reason.INSPECTION_PENDING] and r.lines[0].payable_qty == 0
+    assert "waiting for incoming inspection" in r.explanation and "rejected" not in r.explanation

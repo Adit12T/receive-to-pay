@@ -1,6 +1,6 @@
 # Eval results (template extractor)
 
-Run: 2026-12-17T04:11:19+00:00 | 306 documents | 209 invoices | synthetic data (see `r2p/generate.py`)
+Run: 2026-12-17T04:33:06+00:00 | 301 documents | 207 invoices | synthetic data (see `r2p/generate.py`)
 
 | Metric | Value |
 |---|---|
@@ -8,46 +8,48 @@ Run: 2026-12-17T04:11:19+00:00 | 306 documents | 209 invoices | synthetic data (
 | Decision accuracy (PASS/HOLD/BLOCK) | 100.0% |
 | **False auto-approve rate** | **0.0%** |
 | False hold rate | 0.0% |
-| Straight-through (no-touch) rate | 53.6% |
-| Latency per document p50 / p95 | 1.8 ms / 2.2 ms |
+| Straight-through (no-touch) rate | 56.0% |
+| Latency per document p50 / p95 | 1.7 ms / 1.8 ms |
 
 ## Per reason code
 
 | Reason | Precision | Recall | Support |
 |---|---|---|---|
-| COC_MISSING | 1.000 | 1.000 | 11 |
-| COC_REV_MISMATCH | 1.000 | 1.000 | 5 |
-| DUPLICATE_INVOICE | 1.000 | 1.000 | 9 |
-| LINE_NOT_ON_PO | 1.000 | 1.000 | 4 |
+| COC_MISSING | 1.000 | 1.000 | 4 |
+| COC_REV_MISMATCH | 1.000 | 1.000 | 7 |
+| DUPLICATE_INVOICE | 1.000 | 1.000 | 7 |
+| INSPECTION_PENDING | 1.000 | 1.000 | 5 |
+| LINE_NOT_ON_PO | 1.000 | 1.000 | 6 |
 | NO_RECEIPT | 1.000 | 1.000 | 7 |
-| PO_NOT_FOUND | 1.000 | 1.000 | 5 |
-| PRICE_VARIANCE | 1.000 | 1.000 | 14 |
-| QTY_EXCEEDS_ACCEPTED | 1.000 | 1.000 | 8 |
-| QTY_EXCEEDS_PO | 1.000 | 1.000 | 5 |
-| QTY_EXCEEDS_RECEIPT | 1.000 | 1.000 | 15 |
-| SUPPLIER_MISMATCH | 1.000 | 1.000 | 5 |
-| TOTAL_MISMATCH | 1.000 | 1.000 | 9 |
+| PO_NOT_FOUND | 1.000 | 1.000 | 7 |
+| PRICE_VARIANCE | 1.000 | 1.000 | 17 |
+| QTY_EXCEEDS_ACCEPTED | 1.000 | 1.000 | 5 |
+| QTY_EXCEEDS_PO | 1.000 | 1.000 | 7 |
+| QTY_EXCEEDS_RECEIPT | 1.000 | 1.000 | 10 |
+| SUPPLIER_MISMATCH | 1.000 | 1.000 | 4 |
+| TOTAL_MISMATCH | 1.000 | 1.000 | 5 |
 
 ## Exact match by scenario (status AND reason set)
 
 | Scenario | Correct |
 |---|---|
-| billed_more_than_received | 15/15 |
-| clean | 70/70 |
-| clean_partial_billing | 9/9 |
-| clean_partial_receipt | 22/22 |
-| coc_missing | 11/11 |
-| coc_rev_mismatch | 5/5 |
-| duplicate_invoice | 9/9 |
-| failed_inspection | 8/8 |
-| line_not_on_po | 4/4 |
+| billed_more_than_received | 10/10 |
+| clean | 80/80 |
+| clean_partial_billing | 7/7 |
+| clean_partial_receipt | 15/15 |
+| coc_missing | 4/4 |
+| coc_rev_mismatch | 7/7 |
+| duplicate_invoice | 7/7 |
+| failed_inspection | 5/5 |
+| inspection_pending | 5/5 |
+| line_not_on_po | 6/6 |
 | no_receipt | 7/7 |
-| price_over_tolerance | 14/14 |
-| price_within_tolerance | 11/11 |
-| service_billed_over_po | 5/5 |
-| supplier_mismatch | 5/5 |
-| total_mismatch | 9/9 |
-| unknown_po | 5/5 |
+| price_over_tolerance | 17/17 |
+| price_within_tolerance | 14/14 |
+| service_billed_over_po | 7/7 |
+| supplier_mismatch | 4/4 |
+| total_mismatch | 5/5 |
+| unknown_po | 7/7 |
 
 ## Failures (first 25)
 

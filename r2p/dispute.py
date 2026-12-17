@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import os
 
-from .models import MatchResult, Reason
+from .models import MatchResult, Reason, Status
 
 ASK = {
     Reason.PRICE_VARIANCE: "Please re-issue the invoice at the PO unit price, or send the approved price change.",
@@ -15,6 +15,8 @@ ASK = {
                                 "a corrected invoice, or confirm the remaining items are in transit.",
     Reason.QTY_EXCEEDS_ACCEPTED: "Some units were rejected at incoming inspection. We will pay for accepted "
                                  "units; please arrange RMA and credit for the rejected units.",
+    Reason.INSPECTION_PENDING: "No action needed from you yet: the parts are waiting for our incoming "
+                               "inspection. We will release payment for accepted units after inspection.",
     Reason.QTY_EXCEEDS_PO: "The invoice exceeds the PO quantity. Please correct it.",
     Reason.NO_RECEIPT: "We have no receipt for these items yet. Please send tracking or the packing slip.",
     Reason.COC_MISSING: "Please send the Certificate of Conformance for the lot(s) listed.",
@@ -31,9 +33,10 @@ ASK = {
 def template_draft(res: MatchResult) -> str:
     asks = [ASK[r] for r in res.reasons if r in ASK]
     bullets = "\n".join(f"- {line}" for line in res.explanation.split(". ") if line.strip())
-    return (f"Subject: Invoice {res.invoice_number} / PO {res.po_number} - on hold\n\n"
+    state = "blocked" if res.status is Status.BLOCK else "on hold"
+    return (f"Subject: Invoice {res.invoice_number} / PO {res.po_number} - {state}\n\n"
             f"Hello {res.supplier_name} team,\n\n"
-            f"Invoice {res.invoice_number} (${res.invoice_total:,.2f}) is on hold. What we found:\n{bullets}\n\n"
+            f"Invoice {res.invoice_number} (${res.invoice_total:,.2f}) is {state}. What we found:\n{bullets}\n\n"
             f"What we need:\n" + "\n".join(f"- {a}" for a in asks) +
             "\n\nThank you,\nAccounts Payable\n\n[DRAFT - review before sending. Generated from match results.]")
 

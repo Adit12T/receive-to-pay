@@ -65,7 +65,7 @@ SCENARIOS = {
     "price_over_tolerance": 6, "billed_more_than_received": 6, "no_receipt": 4,
     "failed_inspection": 5, "coc_missing": 4, "coc_rev_mismatch": 4, "total_mismatch": 4,
     "line_not_on_po": 3, "unknown_po": 3, "supplier_mismatch": 3, "duplicate_invoice": 3,
-    "service_billed_over_po": 3,
+    "service_billed_over_po": 3, "inspection_pending": 3,
 }
 
 
@@ -94,7 +94,7 @@ def build(n_sets: int = 200, seed: int = 7, out: Path = OUT) -> dict:
     for _ in range(n_sets):
         scen = rng.choices(scen_names, weights)[0]
         # pick a supplier whose catalogue supports the scenario
-        need = {"failed_inspection": Category.CRITICAL, "coc_missing": Category.CRITICAL,
+        need = {"failed_inspection": Category.CRITICAL, "inspection_pending": Category.CRITICAL, "coc_missing": Category.CRITICAL,
                 "coc_rev_mismatch": Category.CRITICAL, "no_receipt": Category.STANDARD,
                 "billed_more_than_received": Category.STANDARD,
                 "service_billed_over_po": Category.SERVICE,
@@ -146,8 +146,9 @@ def build(n_sets: int = 200, seed: int = 7, out: Path = OUT) -> dict:
             if scen == "failed_inspection" and l is target_line:
                 accepted = received - rng.randint(1, min(2, received - 1)) if received > 1 else 0
             if l.category is Category.CRITICAL:
-                store.add_inspection(Inspection(receipt_id=rc_id, qty_accepted=accepted,
-                                                qty_rejected=received - accepted))
+                if not (scen == "inspection_pending" and l is target_line):
+                    store.add_inspection(Inspection(receipt_id=rc_id, qty_accepted=accepted,
+                                                    qty_rejected=received - accepted))
                 if not (scen == "coc_missing" and l is target_line):
                     rev = l.revision
                     if scen == "coc_rev_mismatch" and l is target_line:
@@ -214,6 +215,7 @@ def build(n_sets: int = 200, seed: int = 7, out: Path = OUT) -> dict:
             "total_mismatch": [Reason.TOTAL_MISMATCH], "line_not_on_po": [Reason.LINE_NOT_ON_PO],
             "unknown_po": [Reason.PO_NOT_FOUND], "supplier_mismatch": [Reason.SUPPLIER_MISMATCH],
             "duplicate_invoice": [], "service_billed_over_po": [Reason.QTY_EXCEEDS_PO],
+            "inspection_pending": [Reason.INSPECTION_PENDING],
         }[scen]
         exp_status = "BLOCK" if scen in ("unknown_po", "supplier_mismatch") else ("HOLD" if expected else "PASS")
         path = _invoice_pdf(out, inv, rng)

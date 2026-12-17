@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-17T04:11:19+00:00",
+  "run_at": "2026-12-17T04:33:06+00:00",
   "extractor": "template",
   "python": "3.13.18",
-  "documents": 306,
-  "invoices": 209,
+  "documents": 301,
+  "invoices": 207,
   "field_accuracy": {
     "coc": 1.0,
     "invoice": 1.0
@@ -11,29 +11,34 @@
   "decision_accuracy": 1.0,
   "false_auto_approve_rate": 0.0,
   "false_hold_rate": 0.0,
-  "straight_through_rate": 0.5359,
-  "latency_ms_p50": 1.8,
-  "latency_ms_p95": 2.2,
+  "straight_through_rate": 0.5604,
+  "latency_ms_p50": 1.7,
+  "latency_ms_p95": 1.8,
   "per_reason": {
     "COC_MISSING": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 11
+      "support": 4
     },
     "COC_REV_MISMATCH": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 5
+      "support": 7
     },
     "DUPLICATE_INVOICE": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 9
+      "support": 7
+    },
+    "INSPECTION_PENDING": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
     },
     "LINE_NOT_ON_PO": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 4
+      "support": 6
     },
     "NO_RECEIPT": {
       "precision": 1.0,
@@ -43,61 +48,62 @@
     "PO_NOT_FOUND": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 5
+      "support": 7
     },
     "PRICE_VARIANCE": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 14
+      "support": 17
     },
     "QTY_EXCEEDS_ACCEPTED": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 8
+      "support": 5
     },
     "QTY_EXCEEDS_PO": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 5
+      "support": 7
     },
     "QTY_EXCEEDS_RECEIPT": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 15
+      "support": 10
     },
     "SUPPLIER_MISMATCH": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 5
+      "support": 4
     },
     "TOTAL_MISMATCH": {
       "precision": 1.0,
       "recall": 1.0,
-      "support": 9
+      "support": 5
     }
   },
   "per_scenario_exact": {
-    "billed_more_than_received": "15/15",
-    "clean": "70/70",
-    "clean_partial_billing": "9/9",
-    "clean_partial_receipt": "22/22",
-    "coc_missing": "11/11",
-    "coc_rev_mismatch": "5/5",
-    "duplicate_invoice": "9/9",
-    "failed_inspection": "8/8",
-    "line_not_on_po": "4/4",
+    "billed_more_than_received": "10/10",
+    "clean": "80/80",
+    "clean_partial_billing": "7/7",
+    "clean_partial_receipt": "15/15",
+    "coc_missing": "4/4",
+    "coc_rev_mismatch": "7/7",
+    "duplicate_invoice": "7/7",
+    "failed_inspection": "5/5",
+    "inspection_pending": "5/5",
+    "line_not_on_po": "6/6",
     "no_receipt": "7/7",
-    "price_over_tolerance": "14/14",
-    "price_within_tolerance": "11/11",
-    "service_billed_over_po": "5/5",
-    "supplier_mismatch": "5/5",
-    "total_mismatch": "9/9",
-    "unknown_po": "5/5"
+    "price_over_tolerance": "17/17",
+    "price_within_tolerance": "14/14",
+    "service_billed_over_po": "7/7",
+    "supplier_mismatch": "4/4",
+    "total_mismatch": "5/5",
+    "unknown_po": "7/7"
   },
   "confusion": {
-    "PASS->PASS": 112,
-    "HOLD->HOLD": 78,
-    "BLOCK->BLOCK": 19
+    "PASS->PASS": 116,
+    "HOLD->HOLD": 73,
+    "BLOCK->BLOCK": 18
   },
   "failures": []
 }
