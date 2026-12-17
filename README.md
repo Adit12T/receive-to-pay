@@ -8,6 +8,12 @@
 
 ![tests](https://img.shields.io/badge/tests-22%20passing-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.12%2B-blue)
 
+![AP control tower](docs/screenshots/ap-control-tower.png)
+
+| Exception queue + dispute draft | Eval results |
+|---|---|
+| ![Dispute draft](docs/screenshots/dispute-draft.png) | ![Eval](docs/screenshots/eval-results.png) |
+
 ## Why this matters in a hardware ramp
 
 - **Speed to ramp:** Accounts Payable (AP) should not be the reason a critical supplier stops shipping. Straight-through processing pays clean invoices fast.

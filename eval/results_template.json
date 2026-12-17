@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-16T22:49:34+00:00",
+  "run_at": "2026-12-17T04:11:19+00:00",
   "extractor": "template",
   "python": "3.13.18",
   "documents": 306,
@@ -12,8 +12,8 @@
   "false_auto_approve_rate": 0.0,
   "false_hold_rate": 0.0,
   "straight_through_rate": 0.5359,
-  "latency_ms_p50": 1.7,
-  "latency_ms_p95": 1.9,
+  "latency_ms_p50": 1.8,
+  "latency_ms_p95": 2.2,
   "per_reason": {
     "COC_MISSING": {
       "precision": 1.0,

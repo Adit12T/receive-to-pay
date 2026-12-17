@@ -1,6 +1,6 @@
 # Eval results (template extractor)
 
-Run: 2026-12-16T22:49:34+00:00 | 306 documents | 209 invoices | synthetic data (see `r2p/generate.py`)
+Run: 2026-12-17T04:11:19+00:00 | 306 documents | 209 invoices | synthetic data (see `r2p/generate.py`)
 
 | Metric | Value |
 |---|---|
@@ -9,7 +9,7 @@ Run: 2026-12-16T22:49:34+00:00 | 306 documents | 209 invoices | synthetic data (
 | **False auto-approve rate** | **0.0%** |
 | False hold rate | 0.0% |
 | Straight-through (no-touch) rate | 53.6% |
-| Latency per document p50 / p95 | 1.7 ms / 1.9 ms |
+| Latency per document p50 / p95 | 1.8 ms / 2.2 ms |
 
 ## Per reason code
 
